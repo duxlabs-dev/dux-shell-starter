@@ -8,7 +8,7 @@ DESTDIR ?=
 INSTALL_DIR=$(PREFIX)/bin
 SYSTEMD_USER_DIR=$(PREFIX)/lib/systemd/user
 
-.PHONY: all build dev run clean test fmt vet lint update-common update-qtbase install uninstall help
+.PHONY: all build dev run clean test fmt vet lint update-common update-qtruntime install uninstall help
 
 all: build
 
@@ -39,8 +39,8 @@ lint:
 update-common:
 	git submodule update --remote --merge dux-qml-common
 
-update-qtbase:
-	git submodule update --remote --merge dux-qt-base
+update-qtruntime:
+	git submodule update --remote --merge dux-qt-runtime
 
 install:
 	@test -f $(BUILD_DIR)/$(BINARY_NAME) || { echo "$(BUILD_DIR)/$(BINARY_NAME) not found; run 'make' first"; exit 1; }
@@ -55,11 +55,11 @@ uninstall:
 	@rm -f $(DESTDIR)$(SYSTEMD_USER_DIR)/$(BINARY_NAME).service
 
 help:
-	@echo "build          - Release build, UI embedded (QTBASE=1 also embeds the dux-qt-base runtime)"
-	@echo "dev            - Fast build without the embedded UI"
-	@echo "run            - dev build, then run against quickshell/ with hot reload"
+	@echo "build            - Release build, UI embedded (QTRUNTIME=1 also embeds dux-qt-runtime)"
+	@echo "dev              - Fast build without the embedded UI"
+	@echo "run              - dev build, then run against quickshell/ with hot reload"
 	@echo "test fmt vet lint clean"
-	@echo "update-common  - Bump the dux-qml-common submodule"
-	@echo "update-qtbase  - Bump the dux-qt-base submodule"
-	@echo "install        - Binary and systemd user unit under PREFIX=$(PREFIX)"
-	@echo "uninstall      - Remove them"
+	@echo "update-common    - Bump the dux-qml-common submodule"
+	@echo "update-qtruntime - Bump the dux-qt-runtime submodule"
+	@echo "install          - Binary and systemd user unit under PREFIX=$(PREFIX)"
+	@echo "uninstall        - Remove them"

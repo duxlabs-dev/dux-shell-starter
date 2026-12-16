@@ -4,8 +4,8 @@ import (
 	"os"
 
 	"github.com/duxlabs-dev/dux-go/log"
-	"github.com/duxlabs-dev/dux-go/qtbase"
-	"github.com/duxlabs-dev/dux-shell-starter/core/internal/qtbaseembed"
+	"github.com/duxlabs-dev/dux-go/qtruntime"
+	"github.com/duxlabs-dev/dux-shell-starter/core/internal/qtruntimeembed"
 )
 
 var (
@@ -16,7 +16,7 @@ var (
 
 func main() {
 	log.SetEnvPrefix(envPrefix)
-	qtbase.MaybeRunAndExit(qtbaseembed.Extract)
+	qtruntime.MaybeRunAndExit(qtruntimeembed.Extract)
 	if err := rootCmd.Execute(); err != nil {
 		log.Errorf("%v", err)
 		os.Exit(1)
